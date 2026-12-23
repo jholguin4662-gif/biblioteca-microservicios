@@ -2,16 +2,8 @@
 const express = require('express');
 const pool = require('./src/config/database');
 
-const dotenv = require('dotenv');
-const path = require('path');
-
-dotenv.config({
-    path: path.resolve(__dirname, '.env')
-});
-
-console.log('Usuario PostgreSQL:', process.env.DB_USER);
-console.log('Base de datos:', process.env.DB_NAME);
-console.log('Contraseña cargada:', Boolean(process.env.DB_PASSWORD));
+// Importar las rutas del microservicio de Usuarios.
+const usuariosRoutes = require('./src/routes/usuariosRoutes');
 
 // Crear la aplicación Express.
 const app = express();
@@ -36,6 +28,7 @@ app.get('/api/usuarios/conexion', async (req, res) => {
             mensaje: 'Conexión con PostgreSQL exitosa.',
             base_datos: 'usuarios_db'
         });
+
     } catch (error) {
         console.error('Error de conexión:', error.message);
 
@@ -44,6 +37,10 @@ app.get('/api/usuarios/conexion', async (req, res) => {
         });
     }
 });
+
+// Incorporar las rutas del microservicio de Usuarios.
+// Se coloca después de la ruta de conexión para evitar conflictos.
+app.use('/api/usuarios', usuariosRoutes);
 
 // Iniciar el servidor en el puerto configurado.
 const PORT = process.env.PORT || 3001;

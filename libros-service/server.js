@@ -1,11 +1,15 @@
 // Importar Express y la conexión con PostgreSQL.
 const express = require('express');
+const cors = require('cors');
 const pool = require('./src/config/database');
 // Importar las rutas del microservicio de Libros.
 const librosRoutes = require('./src/routes/librosRoutes');
 
 // Crear la aplicación Express.
 const app = express();
+// Permitir solicitudes desde otros orígenes.
+app.use(cors());
+
 
 // Permitir recibir información en formato JSON.
 app.use(express.json());

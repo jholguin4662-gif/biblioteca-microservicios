@@ -197,11 +197,56 @@ const eliminarLibro = async (req, res) => {
     }
 };
 
+
+// Cambiar la disponibilidad de un libro.
+const actualizarDisponibilidad = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { disponible } = req.body;
+
+        // Validar que se reciba un valor booleano.
+        if (typeof disponible !== 'boolean') {
+            return res.status(400).json({
+                mensaje: 'La disponibilidad debe ser true o false.'
+            });
+        }
+
+        // Actualizar la disponibilidad del libro.
+        const resultado = await pool.query(
+            `UPDATE libros
+             SET disponible = $1
+             WHERE id = $2
+             RETURNING *`,
+            [disponible, id]
+        );
+
+        // Comprobar si el libro existe.
+        if (resultado.rows.length === 0) {
+            return res.status(404).json({
+                mensaje: 'Libro no encontrado.'
+            });
+        }
+
+        res.json({
+            mensaje: 'Disponibilidad del libro actualizada correctamente.',
+            libro: resultado.rows[0]
+        });
+
+    } catch (error) {
+        console.error('Error al actualizar disponibilidad:', error.message);
+
+        res.status(500).json({
+            mensaje: 'Error al actualizar la disponibilidad del libro.'
+        });
+    }
+};
+
 // Exportar las funciones del controlador.
 module.exports = {
     obtenerLibros,
     obtenerLibroPorId,
     registrarLibro,
     actualizarLibro,
-    eliminarLibro
+    eliminarLibro,
+    actualizarDisponibilidad
 };

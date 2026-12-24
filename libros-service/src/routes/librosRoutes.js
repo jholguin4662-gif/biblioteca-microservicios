@@ -7,7 +7,8 @@ const {
     obtenerLibroPorId,
     registrarLibro,
     actualizarLibro,
-    eliminarLibro
+    eliminarLibro,
+    actualizarDisponibilidad
 } = require('../controllers/libroController');
 
 // Crear el enrutador.
@@ -27,6 +28,9 @@ router.put('/:id', actualizarLibro);
 
 // Eliminar un libro.
 router.delete('/:id', eliminarLibro);
+
+// Actualizar la disponibilidad de un libro.
+router.patch('/:id/disponibilidad', actualizarDisponibilidad);
 
 // Exportar las rutas.
 module.exports = router;

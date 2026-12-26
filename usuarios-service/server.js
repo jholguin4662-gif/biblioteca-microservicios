@@ -1,5 +1,6 @@
-// Importar Express y la conexión con PostgreSQL.
+// Importar Express, CORS y la conexión con PostgreSQL.
 const express = require('express');
+const cors = require('cors');
 const pool = require('./src/config/database');
 
 // Importar las rutas del microservicio de Usuarios.
@@ -7,6 +8,9 @@ const usuariosRoutes = require('./src/routes/usuariosRoutes');
 
 // Crear la aplicación Express.
 const app = express();
+
+// Permitir solicitudes desde el frontend.
+app.use(cors());
 
 // Permitir recibir información en formato JSON.
 app.use(express.json());
@@ -21,7 +25,6 @@ app.get('/', (req, res) => {
 // Ruta para verificar la conexión con PostgreSQL.
 app.get('/api/usuarios/conexion', async (req, res) => {
     try {
-        // Ejecutar una consulta sencilla a la base de datos.
         await pool.query('SELECT NOW()');
 
         res.json({
@@ -39,7 +42,6 @@ app.get('/api/usuarios/conexion', async (req, res) => {
 });
 
 // Incorporar las rutas del microservicio de Usuarios.
-// Se coloca después de la ruta de conexión para evitar conflictos.
 app.use('/api/usuarios', usuariosRoutes);
 
 // Iniciar el servidor en el puerto configurado.
